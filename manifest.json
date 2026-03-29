@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Freelancer Auto Bidder",
+  "version": "1.0.0",
+  "description": "Automated bidding assistant for Freelancer.com with configurable filters and templates",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.freelancer.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Freelancer Auto Bidder"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.freelancer.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["https://www.freelancer.com/*"]
+    }
+  ]
+}
